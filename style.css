@@ -151,7 +151,7 @@ footer{background:#2b302d;color:#d3d8d5;padding:2.8rem 0 1.5rem;font-size:.9rem}
 footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
 footer h4{color:#fff;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.8rem}
 footer a{display:block;color:#d3d8d5;text-decoration:none;padding:.2rem 0;overflow-wrap:anywhere}
-footer a:hover{color:#fff;text-decoration:underline}
+footer a:hover{color:#fff;text-decoration:underline}footer .cols p{padding:.2rem 0}
 .legal{border-top:1px solid #4a504c;margin-top:2rem;padding-top:1.2rem;font-size:.8rem}
 [hidden]{display:none!important}
 @media(max-width:1000px){.banner .wrap,.intro,.split,.phead .wrap{grid-template-columns:minmax(0,1fr)}.lineup{padding-bottom:2rem}.banner .copy{padding-bottom:0}.cats,.appgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.facts .wrap,footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.flow,.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.phead img{display:none}}

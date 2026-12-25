@@ -5,6 +5,9 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
 EMAIL, PHONE, TEL = "sales@gaschem.co.uk", "+44 (0) 7795 614312", "+447795614312"
+# TẠM: link trên web cũ, đang trỏ tới trang của Wix. Thay bằng LinkedIn thật của Gaschem trước khi chạy thật.
+LINKEDIN = "https://il.linkedin.com/company/wix-com"
+ADDRESS = "Stoke-on-Trent, Staffordshire ST2 7QN, United Kingdom"
 NAV = [("index.html", "Home"), ("products.html", "Products"), ("systems.html", "Systems & Services"), ("projects.html", "Projects"), ("tools.html", "Tools"), ("contact.html", "Contact")]
 
 
@@ -19,7 +22,7 @@ def page(file, title, desc, body, band=True):
            f'<div class="actions"><a class="btn lime" href="contact.html">Request a quote</a><a class="btn line" href="tel:{TEL}">{PHONE}</a></div></div></section>') if band else ""
     col = lambda title, items: f"<div><h4>{title}</h4>" + "".join(f'<a href="{h}">{t}</a>' for h, t in items) + "</div>"
     footer = (col("Products", [("products.html", p[1]) for p in PRODUCTS]) + col("Company", NAV) +
-              col("Services", [("systems.html", t) for t, _ in SERVICES[:7]]) + col("Contact", [(f"tel:{TEL}", PHONE), (f"mailto:{EMAIL}", EMAIL), ("contact.html", "Christopher Prince")]))
+              col("Services", [("systems.html", t) for t, _ in SERVICES[:7]]) + col("Contact", [(f"tel:{TEL}", PHONE), (f"mailto:{EMAIL}", EMAIL), ("contact.html", "Christopher Prince"), (LINKEDIN, "LinkedIn")]).removesuffix("</div>") + f"<p>{ADDRESS}</p></div>")
     (ROOT / file).write_text(f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex">
