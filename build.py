@@ -41,7 +41,7 @@ def page(file, title, desc, body, band=True):
 
 
 def phead(eyebrow, title, text, image):
-    return f'<section class="phead"><div class="wrap"><div><div class="crumb"><a href="index.html">Home</a> <span>/ {eyebrow}</span></div><h1>{title}</h1><p>{text}</p></div>{img(image, eager=True)}</div></section>'
+    return f'<section class="phead">{img(image, eager=True)}<div class="wrap"><div><div class="crumb"><a href="index.html">Home</a> <span>/ {eyebrow}</span></div><h1>{title}</h1><p>{text}</p></div></div></section>'
 
 
 def head(eyebrow, title, text="", extra=""):
@@ -79,7 +79,7 @@ CONTROL = {"fixed": "Fixed flow", "selectable": "Preset steps", "adjustable": "A
 def product(p, full=True):
     pid, name, text, control, high, mats, _ = p
     tags = [CONTROL[control]] + (["High-pressure option"] if high else []) + [m.title() for m in mats]
-    actions = f'<div class="row"><button class="btn line small" type="button" data-spec="{pid}">Specification</button><button class="btn small" type="button" data-add="{pid}">Add to enquiry</button></div>'
+    actions = f'<div class="row"><button class="btn small" type="button" data-add="{pid}">Add to enquiry</button><button class="more" type="button" data-spec="{pid}">Specification ›</button></div>'
     return (f'<article class="product reveal" data-control="{control}" data-high="{int(high)}" data-mats="{" ".join(mats)}"><div class="shot">{img("cut-" + pid, name)}</div>'
             f'<div class="body"><h3>{name}</h3><p>{text}</p><div class="tags">{"".join(f"<span>{t}</span>" for t in tags)}</div>{actions}</div></article>')
 
@@ -135,7 +135,7 @@ page("products.html", "Gas valves and regulators | Gaschem", "Filter fixed, dial
      '<label>Pressure<select data-f="high"><option value="">Any</option><option value="1">Needs high-pressure option (about 3000 psig)</option></select></label>'
      '<label>Material<select data-f="mats"><option value="">Any</option><option value="brass">Brass</option><option value="stainless">Stainless steel</option><option value="aluminium">Aluminium</option></select></label>'
      '<button class="btn line small" type="button" data-reset>Reset</button></div><p class="count" role="status" data-shown></p>'
-     '<div class="products">' + "".join(product(p) for p in PRODUCTS) + '</div><p data-none hidden class="card">No product matches all of these. <a href="contact.html">Ask an engineer</a> about a bespoke option.</p></div></section>' + specs)
+     '<div class="products">' + "".join(product(p) for p in PRODUCTS) + '<a class="ask" href="contact.html"><b>Need something bespoke?</b><span>Tell us your gas, pressure and flow and ask an engineer ›</span></a></div><p data-none hidden class="card">No product matches all of these. <a href="contact.html">Ask an engineer</a> about a bespoke option.</p></div></section>' + specs)
 
 MAKE = [("g-filling", "Filling and mixing panels", "Multi-gas panels for binary and multicomponent blending, and non-refillable filling panels with protective screens."),
         ("g-manifold1", "High-pressure manifolds", "Up to 300 bar, including oxygen-clean builds where required."),
@@ -145,9 +145,9 @@ MAKE = [("g-filling", "Filling and mixing panels", "Multi-gas panels for binary 
         ("g-panel1", "Control panels", "Point-of-use and distribution panels built to your process.")]
 page("systems.html", "Gas systems and engineering services | Gaschem", "Design, manufacture, installation, commissioning and maintenance of engineered gas systems.",
      phead("Systems & Services", "Engineered gas systems, concept to completion", "Design, manufacture, installation, commissioning, compliance support and long-term maintenance.", "g-manifold1") +
-     f'<section class="block"><div class="wrap">{head("We manufacture", "Specialist equipment", "Also cylinder roller machines, air-driven clamp and valve machines (up to 450 Nm) and gravimetric mixing scales.")}<div class="cards three">' +
-     "".join(f'<article class="card media reveal">{img(i, t)}<div class="in"><h3>{t}</h3><p>{d}</p></div></article>' for i, t, d in MAKE) + "</div></div></section>" +
-     f'<section class="block soft"><div class="wrap">{head("Services", "Practical, engineering-led delivery")}<div class="cards">' + "".join(f'<article class="card reveal"><h3>{t}</h3><p>{d}</p></article>' for t, d in SERVICES) + "</div></div></section>" +
+     f'<section class="block"><div class="wrap">{head("We manufacture", "Specialist equipment", "Also cylinder roller machines, air-driven clamp and valve machines (up to 450 Nm) and gravimetric mixing scales.")}<div class="tiles">' +
+     "".join(f'<article class="tile reveal">{img(i, t)}<div class="in"><h3>{t}</h3><p>{d}</p></div></article>' for i, t, d in MAKE) + "</div></div></section>" +
+     f'<section class="block services"><div class="wrap">{head("Services", "Practical, engineering-led delivery")}<ol>' + "".join(f'<li class="reveal"><i>{n:02d}</i><h3>{t}</h3><p>{d}</p></li>' for n, (t, d) in enumerate(SERVICES, 1)) + "</ol></div></section>" +
      f'<section class="block"><div class="wrap split"><div class="reveal"><span class="eyebrow">Design</span><h2>See it before we build it</h2><p style="color:var(--grey);margin-top:1rem">Modern CAD tools give you detailed layouts and equipment drawings, so system compatibility is checked before manufacture.</p>'
      + ticks(["British Compressed Gas Association (BCGA) Codes of Practice, where applicable", "Pressure Equipment Regulations", "Pressure Systems Safety Regulations 2000", "Certification, test records and written schemes where required"]) +
      f'</div><div class="photos reveal">{img("d-cad", "CAD model on screen")}{img("d-drawings", "Engineering drawings")}{img("g-panel2", "Installed gas panels")}</div></div></section>')
@@ -172,11 +172,15 @@ page("tools.html", "Gas calculators and unit converters | Gaschem", "Estimate ca
 # Liên hệ: chưa có máy chủ nhận form nên mở email soạn sẵn
 page("contact.html", "Contact and quote requests | Gaschem", "Send your enquiry list, request a quote or talk to an engineer.",
      phead("Contact", "Request a quote or talk to an engineer", "Tell us about your gases, pressures and application.", "g-manifold3") +
-     f'''<section class="block"><div class="wrap split" style="align-items:start"><div><h2>Your enquiry list</h2><ul class="picked" data-picked></ul><p class="note" data-empty>Nothing added yet. <a href="products.html">Browse products</a> and press “Add to enquiry”.</p>
-<div class="card" style="margin-top:1.6rem"><h3>Christopher Prince</h3><p><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="tel:{TEL}">{PHONE}</a></p></div></div>
-<form id="f" data-email="{EMAIL}"><label>First name<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" autocomplete="family-name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Company<input name="company" autocomplete="organization"></label>
+     f'''<section class="block soft"><div class="wrap contact"><div class="side">
+<div class="reach"><h2>Talk to an engineer</h2><p>Christopher Prince</p><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:{TEL}">{PHONE}</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>{ADDRESS}</span></li></ul></div>
+<div class="panel"><h3>Your enquiry list</h3><ul class="picked" data-picked></ul><p class="note" data-empty>Nothing added yet. <a href="products.html">Browse products</a> and press “Add to enquiry”.</p></div></div>
+<div class="panel"><h2>Send your enquiry</h2><form id="f" data-email="{EMAIL}"><label>First name<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" autocomplete="family-name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Company<input name="company" autocomplete="organization"></label>
 <label>Gas or mixture<input name="gas"></label><label>Required flow or pressure<input name="need"></label><label class="full">Your message<textarea name="message" rows="6" required></textarea></label>
-<div class="full"><button class="btn">Prepare my email</button><p class="note" style="margin-top:.7rem">This opens your email app with everything filled in.</p></div></form></div></section>''', band=False)
+<div class="full"><button class="btn">Prepare my email</button><p class="note" style="margin-top:.7rem">This opens your email app with everything filled in.</p></div></form></div></div></section>''', band=False)
 
 (ROOT / "app.js").write_text("const NAMES = " + json.dumps({p[0]: p[1] for p in PRODUCTS}) + ";\n" + (ROOT / "app.src.js").read_text(encoding="utf-8"), encoding="utf-8")
 (ROOT / "engineering.html").unlink(missing_ok=True)

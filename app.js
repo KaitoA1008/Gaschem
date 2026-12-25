@@ -60,14 +60,14 @@ function runtime() {
   const [v, p, q] = ["v", "p", "q"].map((k) => parseFloat($(`[data-r="${k}"]`).value));
   if (!(v > 0 && p > 0 && q > 0)) return ($("[data-rout]").textContent = "Enter all three values");
   const gas = v * p, min = gas / q;
-  $("[data-rout]").textContent = `About ${min >= 60 ? Math.floor(min / 60) + " h " + Math.floor(min % 60) + " min" : Math.floor(min) + " min"} (${fmt(gas)} L of gas)`;
+  $("[data-rout]").textContent = `About ${min >= 60 ? Math.floor(min / 60) + " h " + Math.floor(min % 60) + " min" : Math.floor(min) + " min"}\n(${fmt(gas)} L of gas)`;
 }
 if ($("[data-rout]")) { $$("[data-r]").forEach((i) => i.addEventListener("input", runtime)); runtime(); }
 $$("[data-c]").forEach((input) => {
   const key = input.dataset.c, unit = $(`[data-u="${key}"]`), out = $(`[data-out="${key}"]`);
   const run = () => {
     const base = parseFloat(input.value) * parseFloat(unit.value);
-    out.textContent = Number.isFinite(base) ? [...unit.options].filter((o) => !o.selected).map((o) => `${fmt(base / o.value)} ${o.text}`).join("  ·  ") : "Enter a value";
+    out.textContent = Number.isFinite(base) ? [...unit.options].filter((o) => !o.selected).map((o) => `${fmt(base / o.value)} ${o.text}`).join("\n") : "Enter a value";
   };
   input.addEventListener("input", run); unit.addEventListener("change", run); run();
 });
@@ -91,7 +91,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     el.addEventListener("animationend", (e) => e.target === el && el.classList.remove("anim", "in"));
     el.querySelectorAll("b").forEach(countUp);
   }), { threshold: 0.12 });
-  $$(".facts .wrap>div,.intro>*,.head,.cat,.app,.svc a,.flow li,.product,.card,.gallery button,.split>*,.cta .wrap>*,.calc,#f,.picked").forEach((el) => {
+  $$(".facts .wrap>div,.intro>*,.head,.cat,.app,.svc a,.flow li,.product,.products>.ask,.tile,.services li,.card,.gallery button,.split>*,.cta .wrap>*,.calc,#f,.picked").forEach((el) => {
     el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * 90 + "ms");
     el.classList.add("anim"); io.observe(el);
   });
