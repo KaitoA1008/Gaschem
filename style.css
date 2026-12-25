@@ -129,7 +129,7 @@ ul.ticks li::before{content:"✓";color:var(--accent);font-weight:800;margin-rig
 .gallery button{display:block;width:100%;margin-bottom:1rem;border:0;padding:0;background:none;cursor:zoom-in;position:relative;break-inside:avoid;text-align:left}
 .gallery img{width:100%}
 .gallery span{position:absolute;left:0;bottom:0;background:var(--brand);color:#fff;font-size:.82rem;font-weight:700;padding:.3rem .8rem}
-#zoom{width:fit-content;max-width:94vw;overflow:visible;background:transparent}#zoom img{max-height:88vh;cursor:zoom-out}
+#zoom{width:fit-content;max-width:94vw;overflow:visible;background:transparent}#zoom img{width:92vw;height:90vh;object-fit:contain;cursor:zoom-out}
 .tools{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));align-items:start}
 .calc{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);padding:1.5rem;display:grid;gap:1rem}
 .calc output{display:block;background:var(--soft);color:var(--brand);padding:1rem;font-weight:700;font-size:1.25rem;min-height:4rem}
