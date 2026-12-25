@@ -1,0 +1,10 @@
+img-original/
+mockups/
+mockups.py
+build-kieuA.py
+style-kieuA.css
+__pycache__/
+img/hero.webp
+img/pipes.webp
+img/logo-white.webp
+img/p-*.webp
