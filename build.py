@@ -1,5 +1,6 @@
 """Sinh các trang HTML tĩnh: python -I build.py  (nội dung và ảnh lấy từ www.gaschem.co.uk, ngày 25/12/2026)."""
 import json
+import zlib
 from pathlib import Path
 from PIL import Image
 
@@ -9,6 +10,11 @@ EMAIL, PHONE, TEL = "sales@gaschem.co.uk", "+44 (0) 7795 614312", "+447795614312
 LINKEDIN = "https://il.linkedin.com/company/wix-com"
 ADDRESS = "Stoke-on-Trent, Staffordshire ST2 7QN, United Kingdom"
 NAV = [("index.html", "Home"), ("products.html", "Products"), ("systems.html", "Systems & Services"), ("projects.html", "Projects"), ("tools.html", "Tools"), ("contact.html", "Contact")]
+
+
+def ver(name):
+    """Đổi theo nội dung file để trình duyệt không giữ bản CSS/JS cũ."""
+    return f"{zlib.crc32((ROOT / name).read_bytes()):08x}"
 
 
 def img(name, alt="", cls="", eager=False):
@@ -27,7 +33,7 @@ def page(file, title, desc, body, band=True):
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v={ver("style.css")}"></head><body>
 <header><div class="hwrap"><a class="logo" href="index.html">{img("logo", "Gaschem", eager=True)}</a>
 <nav id="nav" aria-label="Main">{nav}</nav>
 <div class="tools-bar"><button class="icon" type="button" data-search aria-label="Search products" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
@@ -37,7 +43,7 @@ def page(file, title, desc, body, band=True):
 <form class="search" id="search" action="products.html" role="search" hidden><div><input type="search" name="q" placeholder="Search products, e.g. trigger or brass" aria-label="Search products"><button class="btn">Search</button></div></form></header>
 <main>{body}{cta}</main>
 <footer><div class="wrap"><div class="cols">{footer}</div><p class="legal">© 2026 Gaschem. UK based, working worldwide. Figures shown are typical values; confirm the specification for your application with our engineers.</p></div></footer>
-<script src="app.js"></script></body></html>""", encoding="utf-8")
+<script src="app.js?v={ver("app.src.js")}"></script></body></html>""", encoding="utf-8")
 
 
 def phead(eyebrow, title, text, image):
@@ -97,6 +103,17 @@ SERVICES = [("Consultancy", "Project support from initial idea through to comple
             ("Equipment supply", "Regulators, manifolds, hoses, valves and components."), ("Oxygen, hydrogen and helium", "Specialist handling of gaseous and liquid gases."), ("Cylinder preparation", "Ovens, scrubbers, rolling machines and related systems."),
             ("Written schemes", "Written schemes of examination in line with current legislation."), ("Maintenance", "Evaluation and preventative schedules to reduce downtime."), ("Laboratory installations", "Orbital welded, mechanical and brazed pipework."),
             ("Gas detection", "Cylinder stores, distribution areas and workplace safety."), ("Cylinder disposal", "Identification, removal and disposal of redundant cylinders."), ("Gas purification", "Systems tailored to your gas quality requirements.")]
+# biểu tượng cho 12 dịch vụ, cùng thứ tự với SERVICES
+SVC_ICONS = ['<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/>',
+             '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 12H12M12 5v14M12 5h4.5M12 19h4.5"/>', '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+             '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/>', '<path d="M9 8a3 3 0 0 1 6 0v11a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM10 5V3h4v2M9 12h6"/>',
+             '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/>', '<path d="M14.5 6a4.5 4.5 0 0 0-6 5.700L3 17.200 6.800 21l5.500-5.500A4.5 4.5 0 0 0 18 9.500L15 12l-3-3z"/>',
+             '<path d="M3 21h18M5 21V4h6v17M19 21V10h-8M8 8h0M8 12h0M8 16h0M15 14h0M15 17h0"/>', '<circle cx="12" cy="12" r="2"/><path d="M8 16a5.500 5.500 0 0 1 0-8M16 8a5.500 5.500 0 0 1 0 8M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/>',
+             '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>', '<path d="M3 4h18l-7 8v7l-4 2v-9z"/>']
+# ảnh nền cho từng dịch vụ, cùng thứ tự
+SVC_PHOTOS = ["d-drawings", "g-panel1", "hero", "g-connectors", "c-tank", "g-oven", "a-compliance", "a-lab", "g-labroom", "a-detection", "g-manifold2", "pipes"]
+services = "".join(f'<details name="svc"{" open" if n == 0 else ""}><summary>{t}</summary><div>{img(p)}<svg viewBox="0 0 24 24" aria-hidden="true">{i}</svg><h3>{t}</h3><p>{d}</p><a class="btn lime" href="contact.html">Talk to an engineer</a></div></details>' for n, (i, (t, d), p) in enumerate(zip(SVC_ICONS, SERVICES, SVC_PHOTOS)))
+
 # Trang chủ
 USES = {"lab": "Analytical instruments and bench supply", "detection": "Bump testing and detector calibration", "o2h2": "Gaseous and liquid gas handling", "systems": "Cylinder or bulk to point of use",
         "oilgas": "Field instruments and sampling", "marine": "Portable analysers and detectors", "environment": "Emissions and continuous sampling", "compliance": "Written schemes and safety systems"}
@@ -115,10 +132,10 @@ CASES = ["g-labroom", "g-manifold2", "j-hall", "g-manifold1", "j-cabinets", "g-l
 NAMES6 = [("fixed", "Fixed flow"), ("dial", "Dial flow"), ("demand", "Demand flow"), ("vari", "Vari-flow"), ("trigger", "Trigger"), ("c10", "C10 valves")]
 arrow = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
 carousel = ('<div class="carousel" role="region" aria-roledescription="carousel" aria-label="Our work and products"><div class="track">' +
-            "".join(f'<a class="slide" href="systems.html">{img(i, f"Gas engineering installation {n}", eager=n == 1)}<span>Engineering and installations</span></a>' for n, i in enumerate(CASES, 1)) +
+            "".join(f'<a class="slide{" tall" if "640" in img(i).split("height=")[1][:6] else ""}" href="projects.html" style="--bg:url(img/{i}.webp)">{img(i, f"Gas engineering installation {n}", eager=n == 1)}</a>' for n, i in enumerate(CASES, 1)) +
             '<div class="slide range">' + "".join(f'<a href="products.html">{img("cut-" + k, "")}<b>{t}</b></a>' for k, t in NAMES6) + '</div>' +
-            f'</div><div class="controls"><button type="button" data-prev aria-label="Previous slide">{arrow("M15 5l-7 7 7 7")}</button><output data-at aria-live="off"></output>'
-            f'<button type="button" data-next aria-label="Next slide">{arrow("M9 5l7 7-7 7")}</button><button type="button" class="pause" data-pause>Pause</button></div></div>')
+            f'</div><div class="controls"><button type="button" class="prev" data-prev aria-label="Previous slide">{arrow("M15 5l-7 7 7 7")}</button>'
+            f'<button type="button" class="next" data-next aria-label="Next slide">{arrow("M9 5l7 7-7 7")}</button></div></div>')
 cats = "".join(f'<a class="cat" href="products.html"><span>{img("cut-" + k, "")}</span><b>{p[1]}</b></a>' for p in PRODUCTS for k in [p[0]])
 cats += '<a class="cat ask" href="contact.html"><b>Need something bespoke?</b><small>Ask an engineer ›</small></a>'
 page("index.html", "Gaschem | Gas control equipment and engineered gas systems, UK", "Specialist gas regulators, valves and engineered gas systems for industrial, laboratory and calibration applications.",
@@ -128,7 +145,7 @@ page("index.html", "Gaschem | Gas control equipment and engineered gas systems, 
 <div class="facts"><div class="wrap">{facts}</div></div>
 <section class="block"><div class="wrap intro"><div><span class="eyebrow">Gaschem, your source for gas system solutions</span><h2>From a single regulator to a complete gas installation</h2>
 <p style="margin-top:1rem">We are a manufacturer and supplier of specialist gas control equipment for industrial, laboratory, calibration and specialty gas applications.</p>
-<p>Our work covers consultancy, design, manufacture, installation, commissioning and long-term maintenance.</p><div class="actions"><a class="btn" href="systems.html">Engineering services</a></div></div></div></section>
+<p>Our work covers consultancy, design, manufacture, installation, commissioning and long-term maintenance.</p><div class="actions"><a class="btn" href="systems.html">Engineering services</a></div></div>{img("g-labbench", "Analytical bench supply")}</div></section>
 <section class="block soft"><div class="wrap">{head("", "Products", "Regulators, cylinder valves, connectors and adapters.", '<a class="btn line" href="products.html">View all</a>')}<div class="cats">{cats}</div></div></section>
 <section class="block"><div class="wrap">{head("", "Applications we serve")}<div class="appgrid">{apps}</div></div></section>
 <section class="block soft"><div class="wrap">{head("", "Engineering services", "", '<a class="btn line" href="systems.html">All services</a>')}<div class="svc">{"".join(f'<a href="systems.html">{t}</a>' for t, _ in SERVICES)}</div></div></section>
@@ -160,7 +177,7 @@ page("systems.html", "Gas systems and engineering services | Gaschem", "Design, 
      phead("Systems & Services", "Engineered gas systems, concept to completion", "Design, manufacture, installation, commissioning, compliance support and long-term maintenance.", "g-manifold1") +
      f'<section class="block"><div class="wrap">{head("We manufacture", "Specialist equipment", "Also cylinder roller machines, air-driven clamp and valve machines (up to 450 Nm) and gravimetric mixing scales.")}<div class="tiles">' +
      "".join(f'<article class="tile reveal">{img(i, t)}<div class="in"><h3>{t}</h3><p>{d}</p></div></article>' for i, t, d in MAKE) + "</div></div></section>" +
-     f'<section class="block services"><div class="wrap">{head("Services", "Practical, engineering-led delivery")}<ol>' + "".join(f'<li class="reveal"><i>{n:02d}</i><h3>{t}</h3><p>{d}</p></li>' for n, (t, d) in enumerate(SERVICES, 1)) + "</ol></div></section>" +
+     f'<section class="block services"><div class="wrap">{head("Services", "Practical, engineering-led delivery")}<div class="svcs">{services}</div></div></section>' +
      f'<section class="block"><div class="wrap split"><div class="reveal"><span class="eyebrow">Design</span><h2>See it before we build it</h2><p style="color:var(--grey);margin-top:1rem">Modern CAD tools give you detailed layouts and equipment drawings, so system compatibility is checked before manufacture.</p>'
      + ticks(["British Compressed Gas Association (BCGA) Codes of Practice, where applicable", "Pressure Equipment Regulations", "Pressure Systems Safety Regulations 2000", "Certification, test records and written schemes where required"]) +
      f'</div><div class="photos reveal">{img("d-cad", "CAD model on screen")}{img("d-drawings", "Engineering drawings")}{img("g-panel2", "Installed gas panels")}</div></div></section>')
@@ -185,15 +202,15 @@ page("tools.html", "Gas calculators and unit converters | Gaschem", "Estimate ca
 # Liên hệ: chưa có máy chủ nhận form nên mở email soạn sẵn
 page("contact.html", "Contact and quote requests | Gaschem", "Send your enquiry list, request a quote or talk to an engineer.",
      phead("Contact", "Request a quote or talk to an engineer", "Tell us about your gases, pressures and application.", "g-manifold3") +
-     f'''<section class="block soft"><div class="wrap contact"><div class="side">
-<div class="reach"><h2>Talk to an engineer</h2><p>Christopher Prince</p><ul>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:{TEL}">{PHONE}</a></li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>{ADDRESS}</span></li></ul></div>
-<div class="panel"><h3>Your enquiry list</h3><ul class="picked" data-picked></ul><p class="note" data-empty>Nothing added yet. <a href="products.html">Browse products</a> and press “Add to enquiry”.</p></div></div>
-<div class="panel"><h2>Send your enquiry</h2><form id="f" data-email="{EMAIL}"><label>First name<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" autocomplete="family-name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Company<input name="company" autocomplete="organization"></label>
-<label>Gas or mixture<input name="gas"></label><label>Required flow or pressure<input name="need"></label><label class="full">Your message<textarea name="message" rows="6" required></textarea></label>
-<div class="full"><button class="btn">Prepare my email</button><p class="note" style="margin-top:.7rem">This opens your email app with everything filled in.</p></div></form></div></div></section>''', band=False)
+     f'''<section class="block soft"><div class="wrap contact"><div class="reach"><h2>Contact us</h2><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b>Phone</b><a href="tel:{TEL}">{PHONE}</a><span>Christopher Prince</span></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><b>Email</b><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Address</b><span>{ADDRESS}</span></li></ul></div>
+<div class="panel"><h2>Send your enquiry</h2>
+<div class="mylist"><h3>Your enquiry list</h3><ul class="picked" data-picked></ul><p class="note" data-empty>Nothing added yet. <a href="products.html">Browse products</a> and press “Add to enquiry”.</p></div>
+<form id="f" data-email="{EMAIL}"><label>First name<input name="first" required autocomplete="given-name"></label><label>Last name<input name="last" autocomplete="family-name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Company<input name="company" autocomplete="organization"></label>
+<label>Gas or mixture<input name="gas"></label><label>Required flow or pressure<input name="need"></label><label class="full">Your message<textarea name="message" rows="3" required></textarea></label>
+<div class="full"><button class="btn">Prepare my email</button></div></form></div></div></section>''', band=False)
 
 (ROOT / "app.js").write_text("const NAMES = " + json.dumps({p[0]: p[1] for p in PRODUCTS}) + ";\n" + (ROOT / "app.src.js").read_text(encoding="utf-8"), encoding="utf-8")
 (ROOT / "engineering.html").unlink(missing_ok=True)

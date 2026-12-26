@@ -81,21 +81,18 @@ if (form) form.addEventListener("submit", (e) => {
   location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(body)}`;
 });
 
-// Carousel ảnh: tự chạy, dừng khi rê chuột, đang chọn bằng bàn phím hoặc bấm Pause
+// Carousel ảnh: tự chạy, dừng khi rê chuột hoặc đang chọn bằng bàn phím
 const carousel = $(".carousel");
 if (carousel) {
-  const track = carousel.querySelector(".track"), counter = carousel.querySelector("[data-at]"), pause = carousel.querySelector("[data-pause]");
+  const track = carousel.querySelector(".track");
   const total = track.children.length;
-  let at = 0, stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const mark = () => (counter.textContent = `${at + 1} / ${total}`);
-  const go = (i) => { at = (i + total) % total; track.scrollTo({ left: at * track.clientWidth }); mark(); };
-  const label = () => (pause.textContent = stopped ? "Play" : "Pause");
+  let at = 0;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const go = (i) => { at = (i + total) % total; track.scrollTo({ left: at * track.clientWidth }); };
   carousel.querySelector("[data-prev]").addEventListener("click", () => go(at - 1));
   carousel.querySelector("[data-next]").addEventListener("click", () => go(at + 1));
-  pause.addEventListener("click", () => { stopped = !stopped; label(); });
-  track.addEventListener("scrollend", () => { at = Math.round(track.scrollLeft / track.clientWidth); mark(); });
-  setInterval(() => { if (!stopped && !document.hidden && !carousel.matches(":hover, :has(.track :focus-visible)")) go(at + 1); }, 4000);
-  label(); mark();
+  track.addEventListener("scrollend", () => { at = Math.round(track.scrollLeft / track.clientWidth); });
+  setInterval(() => { if (!still && !document.hidden && !carousel.matches(":hover, :has(.track :focus-visible)")) go(at + 1); }, 4000);
 }
 
 // Chuyển động: hiện dần khi cuộn tới, số đếm lên, bóng đầu trang
@@ -107,7 +104,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
     el.addEventListener("animationend", (e) => e.target === el && el.classList.remove("anim", "in"));
     el.querySelectorAll("b").forEach(countUp);
   }), { threshold: 0.12 });
-  $$(".facts .wrap>div,.intro>*,.head,.cat,.app,.svc a,.flow li,.product,.products>.ask,.equip figure,.tile,.services li,.card,.gallery button,.split>*,.cta .wrap>*,.calc,#f,.picked").forEach((el) => {
+  $$(".facts .wrap>div,.intro>*,.head,.cat,.app,.svc a,.flow li,.product,.products>.ask,.equip figure,.tile,.svcs,.card,.gallery button,.split>*,.cta .wrap>*,.calc,#f,.picked").forEach((el) => {
     el.style.setProperty("--d", ([...el.parentNode.children].indexOf(el) % 4) * 90 + "ms");
     el.classList.add("anim"); io.observe(el);
   });
