@@ -110,8 +110,8 @@ FACTS = [('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'
          ('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', "Worldwide", "UK-based project support"),
          ('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', "Compliance", "BCGA codes, PSSR 2000")]
 facts = "".join(f'<div><svg viewBox="0 0 24 24" aria-hidden="true">{i}</svg><p><b>{t}</b><span>{d}</span></p></div>' for i, t, d in FACTS)
-# slide 1-12: ảnh mục Case Studies trên web cũ (web cũ không ghi chú thích từng ảnh); slide 13: các sản phẩm
-CASES = ["g-labroom", "c-cabinet", "g-panel3", "g-manifold1", "g-panel2", "g-panel1", "g-manifold3", "c-cylinders", "c-rack", "c-unit", "g-manifold2", "c-tank"]
+# slide 1-12: ảnh công trình Jun gửi ngày 26/12 và một ảnh từ web cũ; slide 13: các sản phẩm
+CASES = ["g-labroom", "g-manifold2", "j-hall", "g-manifold1", "j-cabinets", "g-labbench", "j-machine", "g-panel3", "c-tank", "j-station", "c-unit", "g-panel2"]
 NAMES6 = [("fixed", "Fixed flow"), ("dial", "Dial flow"), ("demand", "Demand flow"), ("vari", "Vari-flow"), ("trigger", "Trigger"), ("c10", "C10 valves")]
 arrow = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
 carousel = ('<div class="carousel" role="region" aria-roledescription="carousel" aria-label="Our work and products"><div class="track">' +
@@ -166,7 +166,7 @@ page("systems.html", "Gas systems and engineering services | Gaschem", "Design, 
      f'</div><div class="photos reveal">{img("d-cad", "CAD model on screen")}{img("d-drawings", "Engineering drawings")}{img("g-panel2", "Installed gas panels")}</div></div></section>')
 
 WORK = [("g-labroom", "Laboratory gas installation"), ("g-manifold2", "Cylinder manifold"), ("g-oven", "Cylinder preparation oven"), ("g-labbench", "Analytical bench supply"), ("g-filling", "Filling panel"), ("g-manifold1", "Changeover manifold"),
-        ("g-panel1", "Distribution panel"), ("g-pump", "Vacuum pump unit"), ("g-manifold3", "High-pressure manifold"), ("g-panel2", "Point-of-use panels"), ("g-panel3", "Control station")]
+        ("g-panel1", "Distribution panel"), ("j-hall", "Cylinder racks and pipework"), ("j-cabinets", "Gas cylinder cabinets"), ("j-machine", "Specialist equipment"), ("j-station", "Wall-mounted gas panel"), ("g-pump", "Vacuum pump unit"), ("g-manifold3", "High-pressure manifold"), ("g-panel2", "Point-of-use panels"), ("g-panel3", "Control station")]
 page("projects.html", "Projects and installations | Gaschem", "Photographs of gas installations, manifolds, panels and specialist equipment.",
      phead("Projects", "Our work, up close", "Installations, manifolds, panels and specialist equipment. Select a photo to enlarge it.", "g-labroom") +
      '<section class="block"><div class="wrap gallery">' + "".join(f'<button type="button" class="reveal" data-zoom="img/{i}.webp">{img(i, t)}<span>{t}</span></button>' for i, t in WORK) +

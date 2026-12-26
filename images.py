@@ -32,9 +32,19 @@ for n, name, cut in [(10, "systems", .22), (11, "o2h2", .18), (12, "oilgas", .18
     im = load(n); save(im.crop((0, 0, im.width, round(im.height * (1 - cut)))), "a-" + name, 768)
 for n, name in [(44, "g-labroom"), (30, "g-labbench"), (36, "g-manifold1"), (42, "g-manifold2"), (38, "g-manifold3"), (31, "g-oven"), (32, "g-pump"),
                 (33, "g-filling"), (29, "g-connectors"), (37, "g-panel1"), (27, "g-panel2"), (9, "g-panel3"), (45, "d-drawings"), (48, "d-cad"),
-                (8, "e-roller"), (34, "e-clamp"), (35, "e-scales"), (28, "c-cabinet"), (39, "c-cylinders"), (40, "c-rack"), (41, "c-unit"), (43, "c-tank")]:
+                (8, "e-roller"), (34, "e-clamp"), (35, "e-scales")]:
     save(load(n), name, 900)
 print(len(list(OUT.glob("*.webp"))), "images", sum(p.stat().st_size for p in OUT.glob("*.webp")) // 1024, "KB")
+
+# Ảnh công trình Jun gửi qua WhatsApp ngày 26/12 (thay bản cũ cùng cảnh). Tên = giờ gửi.
+JUN = {"56": "c-unit", "57 (1)": "c-tank", "57 (2)": "g-labbench", "57 (3)": "g-manifold2", "58": "g-manifold1", "58 (1)": "g-panel3", "58 (2)": "j-hall",
+       "58 (3)": "j-station", "59": "g-labroom", "59 (1)": "j-cabinets", "59 (2)": "j-machine"}
+for t, name in JUN.items():
+    n, _, k = t.partition(" ")
+    im = Image.open(ROOT / "jun-photos" / f"WhatsApp Image 2026-12-26 at 15.07.{n}{' ' + k if k else ''}.jpeg").convert("RGB")
+    if name == "j-machine":  # ảnh gốc bị nằm ngang
+        im = im.transpose(Image.Transpose.ROTATE_270)
+    save(im, name, 900)
 
 # Ảnh sản phẩm tách nền (loang từ viền để kim loại sáng ở giữa không bị thủng)
 from PIL import ImageDraw, ImageFilter

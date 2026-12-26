@@ -153,6 +153,7 @@ ul.ticks li::before{content:"✓";color:var(--accent);font-weight:800;margin-rig
 .gallery button:first-child{grid-area:span 2/span 2}
 .gallery button:nth-child(6),.gallery button:nth-child(7){grid-column:span 2}
 .gallery img{width:100%;height:100%;object-fit:cover}
+.gallery img[src*=j-cabinets]{object-position:50% 25%}
 .gallery span{position:absolute;inset:auto 0 0;color:#fff;font-size:.88rem;font-weight:700;padding:2.5rem 1rem .8rem;background:linear-gradient(transparent,rgb(4 38 22/.9))}
 #zoom{width:fit-content;max-width:94vw;overflow:visible;background:transparent}#zoom img{width:92vw;height:90vh;object-fit:contain;cursor:zoom-out}
 .tools{display:grid;gap:1.25rem;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
