@@ -27,8 +27,12 @@ def page(file, title, desc, body, band=True):
     cta = ('<section class="cta"><div class="wrap"><div><h2>Tell us about your application</h2><p>Send us your gases, pressures and flow rates and our engineers will suggest the right equipment.</p></div>'
            f'<div class="actions"><a class="btn lime" href="contact.html">Request a quote</a><a class="btn line" href="tel:{TEL}">{PHONE}</a></div></div></section>') if band else ""
     col = lambda title, items: f"<div><h4>{title}</h4>" + "".join(f'<a href="{h}">{t}</a>' for h, t in items) + "</div>"
-    footer = (col("Products", [("products.html", p[1]) for p in PRODUCTS]) + col("Company", NAV) +
-              col("Services", [("systems.html", t) for t, _ in SERVICES[:7]]) + col("Contact", [(f"tel:{TEL}", PHONE), (f"mailto:{EMAIL}", EMAIL), ("contact.html", "Christopher Prince"), (LINKEDIN, "LinkedIn")]).removesuffix("</div>") + f"<p>{ADDRESS}</p></div>")
+    footer = (f'<div class="brand">{img("logo-white", "Gaschem")}<p>UK based, working worldwide.</p>'
+              f'<a class="big" href="tel:{TEL}">{PHONE}</a><a class="big" href="mailto:{EMAIL}">{EMAIL}</a>'
+              f'<p>Christopher Prince<br>{ADDRESS}</p><a class="chip" href="{LINKEDIN}">LinkedIn</a></div>'
+              + col("Products", [("products.html", p[1]) for p in PRODUCTS])
+              + col("Services", [("systems.html", t) for t, _ in SERVICES]).replace("<div>", '<div class="wide">', 1)
+              + col("Company", NAV))
     (ROOT / file).write_text(f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex">
@@ -42,7 +46,7 @@ def page(file, title, desc, body, band=True):
 <button class="icon menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
 <form class="search" id="search" action="products.html" role="search" hidden><div><input type="search" name="q" placeholder="Search products, e.g. trigger or brass" aria-label="Search products"><button class="btn">Search</button></div></form></header>
 <main>{body}{cta}</main>
-<footer><div class="wrap"><div class="cols">{footer}</div><p class="legal">© 2026 Gaschem. UK based, working worldwide. Figures shown are typical values; confirm the specification for your application with our engineers.</p></div></footer>
+<footer><div class="wrap"><div class="cols">{footer}</div><p class="legal">© 2026 Gaschem. Figures shown are typical values; confirm the specification for your application with our engineers.</p></div></footer>
 <script src="app.js?v={ver("app.src.js")}"></script></body></html>""", encoding="utf-8")
 
 
