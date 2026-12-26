@@ -82,6 +82,23 @@ if (form) form.addEventListener("submit", (e) => {
   location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent("Website enquiry")}&body=${encodeURIComponent(body)}`;
 });
 
+// Carousel ảnh: tự chạy, dừng khi rê chuột, đang chọn bằng bàn phím hoặc bấm Pause
+const carousel = $(".carousel");
+if (carousel) {
+  const track = carousel.querySelector(".track"), dots = [...carousel.querySelectorAll(".dots button")], pause = carousel.querySelector("[data-pause]");
+  let at = 0, stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mark = () => dots.forEach((d, i) => d.setAttribute("aria-current", i === at));
+  const go = (i) => { at = (i + dots.length) % dots.length; track.scrollTo({ left: at * track.clientWidth }); mark(); };
+  const label = () => (pause.textContent = stopped ? "Play" : "Pause");
+  carousel.querySelector("[data-prev]").addEventListener("click", () => go(at - 1));
+  carousel.querySelector("[data-next]").addEventListener("click", () => go(at + 1));
+  dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+  pause.addEventListener("click", () => { stopped = !stopped; label(); });
+  track.addEventListener("scrollend", () => { at = Math.round(track.scrollLeft / track.clientWidth); mark(); });
+  setInterval(() => { if (!stopped && !document.hidden && !carousel.matches(":hover, :has(.track :focus-visible)")) go(at + 1); }, 4000);
+  label(); mark();
+}
+
 // Chuyển động: hiện dần khi cuộn tới, số đếm lên, bóng đầu trang
 if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const io = new IntersectionObserver((entries) => entries.forEach((x) => {

@@ -112,16 +112,26 @@ FACTS = [('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'
          ('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', "Worldwide", "UK-based project support"),
          ('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', "Compliance", "BCGA codes, PSSR 2000")]
 facts = "".join(f'<div><svg viewBox="0 0 24 24" aria-hidden="true">{i}</svg><p><b>{t}</b><span>{d}</span></p></div>' for i, t, d in FACTS)
+showcase = "".join(f'<a href="products.html">{img("cut-" + k, "", eager=True)}<b>{SHORT[k][0]}</b><small>{SHORT[k][1]}</small></a>' for k in ["fixed", "dial", "demand", "vari", "trigger", "c10"])
+# ảnh từ trang Projects, mỗi ảnh gắn với một dịch vụ
+SLIDES = [("g-labroom", "Laboratory installations", "Laboratory gas installation"), ("g-manifold1", "Gas distribution", "Changeover manifold"), ("g-filling", "Gas mixing and blending", "Filling panel"),
+          ("g-oven", "Cylinder preparation", "Cylinder preparation oven"), ("g-manifold2", "Equipment supply", "Cylinder manifold"), ("g-pump", "Gas purification", "Vacuum pump unit")]
+arrow = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+carousel = ('<div class="carousel" role="region" aria-roledescription="carousel" aria-label="Our engineering work"><div class="track">' +
+            "".join(f'<a class="slide" href="systems.html">{img(i, alt)}<span><b>{t}</b><small>{alt}</small></span></a>' for i, t, alt in SLIDES) +
+            f'</div><div class="controls"><button type="button" data-prev aria-label="Previous photo">{arrow("M15 5l-7 7 7 7")}</button><div class="dots">' +
+            "".join(f'<button type="button" aria-label="Photo {n}"></button>' for n in range(1, len(SLIDES) + 1)) +
+            f'</div><button type="button" data-next aria-label="Next photo">{arrow("M9 5l7 7-7 7")}</button><button type="button" class="pause" data-pause>Pause</button></div></div>')
 cats = "".join(f'<a class="cat" href="products.html"><span>{img("cut-" + k, "")}</span><b>{p[1]}</b></a>' for p in PRODUCTS for k in [p[0]])
 cats += '<a class="cat ask" href="contact.html"><b>Need something bespoke?</b><small>Ask an engineer ›</small></a>'
 page("index.html", "Gaschem | Gas control equipment and engineered gas systems, UK", "Specialist gas regulators, valves and engineered gas systems for industrial, laboratory and calibration applications.",
      f'''<section class="banner"><div class="wrap"><div class="copy"><h1>Gas control equipment you can rely on</h1><p>Regulators, valves and complete engineered gas systems, with design, installation and support from one UK team.</p>
 <div class="actions"><a class="btn lime" href="products.html">See products</a><a class="btn line" href="contact.html">Talk to an engineer</a></div></div>
-<div class="lineup" aria-hidden="true">{"".join(img("cut-" + k, "", eager=True) for k in ["dial", "trigger", "fixed", "demand", "vari"])}</div></div></section>
+<div class="showcase">{showcase}</div></div></section>
 <div class="facts"><div class="wrap">{facts}</div></div>
 <section class="block"><div class="wrap intro"><div><span class="eyebrow">Gaschem, your source for gas system solutions</span><h2>From a single regulator to a complete gas installation</h2>
 <p style="margin-top:1rem">We are a manufacturer and supplier of specialist gas control equipment for industrial, laboratory, calibration and specialty gas applications.</p>
-<p>Our work covers consultancy, design, manufacture, installation, commissioning and long-term maintenance.</p><div class="actions"><a class="btn" href="systems.html">Engineering services</a></div></div>{img("g-labroom", "Laboratory gas installation")}</div></section>
+<p>Our work covers consultancy, design, manufacture, installation, commissioning and long-term maintenance.</p><div class="actions"><a class="btn" href="systems.html">Engineering services</a></div></div>{carousel}</div></section>
 <section class="block soft"><div class="wrap">{head("", "Products", "Regulators, cylinder valves, connectors and adapters.", '<a class="btn line" href="products.html">View all</a>')}<div class="cats">{cats}</div></div></section>
 <section class="block"><div class="wrap">{head("", "Applications we serve")}<div class="appgrid">{apps}</div></div></section>
 <section class="block soft"><div class="wrap">{head("", "Engineering services", "", '<a class="btn line" href="systems.html">All services</a>')}<div class="svc">{"".join(f'<a href="systems.html">{t}</a>' for t, _ in SERVICES)}</div></div></section>
