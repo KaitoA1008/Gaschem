@@ -105,39 +105,42 @@ ICONS = ['<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>', '<path d="M4
          '<path d="M14.5 6a4.5 4.5 0 0 0-6 5.7L3 17.2 6.8 21l5.5-5.5A4.5 4.5 0 0 0 18 9.5L15 12l-3-3z"/>', '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>']
 apps = "".join(f'<a class="app reveal" href="contact.html"><span class="pic">{img("a-" + k, t)}</span><span class="txt"><b>{t}</b><small>{USES[k]}</small></span></a>' for k, t in APPS)
 flow = "".join(f'<li class="reveal"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg></span><h3><i>0{n + 1}</i>{t}</h3><p>{d}</p></li>' for n, (t, d) in enumerate(STEPS))
-SHORT = {"fixed": ("Fixed flow", "0.1 – 8 L/min"), "dial": ("Dial flow", "up to 8 L/min"), "demand": ("Demand flow", "on demand"), "vari": ("Vari-flow", "0 – 8 L/min"),
-         "trigger": ("Trigger", "press to release"), "c10": ("C10 valves", "up to 90 bar"), "adapters": ("Adapters", "CGA600 · NPT")}
 FACTS = [('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>', "45+ years", "of gas industry experience"),
          ('<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5M3 20h18"/>', "Up to 300 bar", "high-pressure manifolds"),
          ('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', "Worldwide", "UK-based project support"),
          ('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>', "Compliance", "BCGA codes, PSSR 2000")]
 facts = "".join(f'<div><svg viewBox="0 0 24 24" aria-hidden="true">{i}</svg><p><b>{t}</b><span>{d}</span></p></div>' for i, t, d in FACTS)
-showcase = "".join(f'<a href="products.html">{img("cut-" + k, "", eager=True)}<b>{SHORT[k][0]}</b><small>{SHORT[k][1]}</small></a>' for k in ["fixed", "dial", "demand", "vari", "trigger", "c10"])
-# ảnh từ trang Projects, mỗi ảnh gắn với một dịch vụ
-SLIDES = [("g-labroom", "Laboratory installations", "Laboratory gas installation"), ("g-manifold1", "Gas distribution", "Changeover manifold"), ("g-filling", "Gas mixing and blending", "Filling panel"),
-          ("g-oven", "Cylinder preparation", "Cylinder preparation oven"), ("g-manifold2", "Equipment supply", "Cylinder manifold"), ("g-pump", "Gas purification", "Vacuum pump unit")]
+# slide 1-12: ảnh mục Case Studies trên web cũ (web cũ không ghi chú thích từng ảnh); slide 13: các sản phẩm
+CASES = ["g-labroom", "c-cabinet", "g-panel3", "g-manifold1", "g-panel2", "g-panel1", "g-manifold3", "c-cylinders", "c-rack", "c-unit", "g-manifold2", "c-tank"]
+NAMES6 = [("fixed", "Fixed flow"), ("dial", "Dial flow"), ("demand", "Demand flow"), ("vari", "Vari-flow"), ("trigger", "Trigger"), ("c10", "C10 valves")]
 arrow = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
-carousel = ('<div class="carousel" role="region" aria-roledescription="carousel" aria-label="Our engineering work"><div class="track">' +
-            "".join(f'<a class="slide" href="systems.html">{img(i, alt)}<span><b>{t}</b><small>{alt}</small></span></a>' for i, t, alt in SLIDES) +
-            f'</div><div class="controls"><button type="button" data-prev aria-label="Previous photo">{arrow("M15 5l-7 7 7 7")}</button><div class="dots">' +
-            "".join(f'<button type="button" aria-label="Photo {n}"></button>' for n in range(1, len(SLIDES) + 1)) +
-            f'</div><button type="button" data-next aria-label="Next photo">{arrow("M9 5l7 7-7 7")}</button><button type="button" class="pause" data-pause>Pause</button></div></div>')
+carousel = ('<div class="carousel" role="region" aria-roledescription="carousel" aria-label="Our work and products"><div class="track">' +
+            "".join(f'<a class="slide" href="systems.html">{img(i, f"Gas engineering installation {n}", eager=n == 1)}<span>Engineering and installations</span></a>' for n, i in enumerate(CASES, 1)) +
+            '<div class="slide range">' + "".join(f'<a href="products.html">{img("cut-" + k, "")}<b>{t}</b></a>' for k, t in NAMES6) + '</div>' +
+            f'</div><div class="controls"><button type="button" data-prev aria-label="Previous slide">{arrow("M15 5l-7 7 7 7")}</button><output data-at aria-live="off"></output>'
+            f'<button type="button" data-next aria-label="Next slide">{arrow("M9 5l7 7-7 7")}</button><button type="button" class="pause" data-pause>Pause</button></div></div>')
 cats = "".join(f'<a class="cat" href="products.html"><span>{img("cut-" + k, "")}</span><b>{p[1]}</b></a>' for p in PRODUCTS for k in [p[0]])
 cats += '<a class="cat ask" href="contact.html"><b>Need something bespoke?</b><small>Ask an engineer ›</small></a>'
 page("index.html", "Gaschem | Gas control equipment and engineered gas systems, UK", "Specialist gas regulators, valves and engineered gas systems for industrial, laboratory and calibration applications.",
      f'''<section class="banner"><div class="wrap"><div class="copy"><h1>Gas control equipment you can rely on</h1><p>Regulators, valves and complete engineered gas systems, with design, installation and support from one UK team.</p>
 <div class="actions"><a class="btn lime" href="products.html">See products</a><a class="btn line" href="contact.html">Talk to an engineer</a></div></div>
-<div class="showcase">{showcase}</div></div></section>
+{carousel}</div></section>
 <div class="facts"><div class="wrap">{facts}</div></div>
 <section class="block"><div class="wrap intro"><div><span class="eyebrow">Gaschem, your source for gas system solutions</span><h2>From a single regulator to a complete gas installation</h2>
 <p style="margin-top:1rem">We are a manufacturer and supplier of specialist gas control equipment for industrial, laboratory, calibration and specialty gas applications.</p>
-<p>Our work covers consultancy, design, manufacture, installation, commissioning and long-term maintenance.</p><div class="actions"><a class="btn" href="systems.html">Engineering services</a></div></div>{carousel}</div></section>
+<p>Our work covers consultancy, design, manufacture, installation, commissioning and long-term maintenance.</p><div class="actions"><a class="btn" href="systems.html">Engineering services</a></div></div></div></section>
 <section class="block soft"><div class="wrap">{head("", "Products", "Regulators, cylinder valves, connectors and adapters.", '<a class="btn line" href="products.html">View all</a>')}<div class="cats">{cats}</div></div></section>
 <section class="block"><div class="wrap">{head("", "Applications we serve")}<div class="appgrid">{apps}</div></div></section>
 <section class="block soft"><div class="wrap">{head("", "Engineering services", "", '<a class="btn line" href="systems.html">All services</a>')}<div class="svc">{"".join(f'<a href="systems.html">{t}</a>' for t, _ in SERVICES)}</div></div></section>
 <section class="block"><div class="wrap">{head("", "How we work")}<ol class="flow" style="background:none">{flow}</ol></div></section>''')
 
 # Sản phẩm với bộ lọc
+EQUIP = [("g-connectors", "Connectors, adapters, gaskets and washers (BS/DIN/CGA)"), ("e-roller", "Cylinder roller machines (1–4 cylinders) for multicomponent mixing and safe blending of flammable mixtures"),
+         ("g-labbench", "High-pressure manifolds (up to 300 bar), including oxygen-clean builds where required"), ("g-oven", "Manual and PLC-controlled ovens for cylinder and bundle thermal evacuation (moisture reduction)"),
+         ("g-pump", "Multi-gas filling and mixing panels for high-accuracy blending (binary and multicomponent)"), ("g-filling", "Non-refillable cylinder filling panels with vertical clamping and protective screens"),
+         ("e-clamp", "Cylinder clamp and valve machines (air driven, up to 450 Nm torque) with adjustable pneumatic torque control"), ("e-scales", "Gravimetric mixing scales and weighing solutions for high-standard blending workflows")]
+equipment = (f'<section class="block"><div class="wrap">{head("We manufacture", "Specialist equipment")}<div class="equip">' +
+             "".join(f'<figure class="reveal">{img(i, t)}<figcaption>{t}</figcaption></figure>' for i, t in EQUIP) + "</div></div></section>")
 page("products.html", "Gas valves and regulators | Gaschem", "Filter fixed, dial, demand, vari-flow and trigger regulators, C10 cylinder valves and adapters.",
      phead("Products", "Find the right regulator or valve", "Filter by how you want gas to flow, pressure and material. Add items to your enquiry list and send it in one go.", "g-connectors") +
      '<section class="block soft"><div class="wrap"><div class="filters">'
@@ -145,7 +148,7 @@ page("products.html", "Gas valves and regulators | Gaschem", "Filter fixed, dial
      '<label>Pressure<select data-f="high"><option value="">Any</option><option value="1">Needs high-pressure option (about 3000 psig)</option></select></label>'
      '<label>Material<select data-f="mats"><option value="">Any</option><option value="brass">Brass</option><option value="stainless">Stainless steel</option><option value="aluminium">Aluminium</option></select></label>'
      '<button class="btn line small" type="button" data-reset>Reset</button></div><p class="count" role="status" data-shown></p>'
-     '<div class="products">' + "".join(product(p) for p in PRODUCTS) + '<a class="ask" href="contact.html"><b>Need something bespoke?</b><span>Tell us your gas, pressure and flow and ask an engineer ›</span></a></div><p data-none hidden class="card">No product matches all of these. <a href="contact.html">Ask an engineer</a> about a bespoke option.</p></div></section>' + specs)
+     '<div class="products">' + "".join(product(p) for p in PRODUCTS) + '<a class="ask" href="contact.html"><b>Need something bespoke?</b><span>Tell us your gas, pressure and flow and ask an engineer ›</span></a></div><p data-none hidden class="card">No product matches all of these. <a href="contact.html">Ask an engineer</a> about a bespoke option.</p></div></section>' + equipment + specs)
 
 MAKE = [("g-filling", "Filling and mixing panels", "Multi-gas panels for binary and multicomponent blending, and non-refillable filling panels with protective screens."),
         ("g-manifold1", "High-pressure manifolds", "Up to 300 bar, including oxygen-clean builds where required."),
